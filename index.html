@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffc3a0);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+}
+
+.container {
+    width: 90%;
+    max-width: 450px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    z-index: 2;
+}
+
+.cake {
+    font-size: 75px;
+    animation: bounce 2s infinite;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+h2 {
+    font-size: 24px;
+    margin: 15px 0;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+button {
+    margin-top: 25px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff5480;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #ffe5ec;
+}
+
+#ucapan {
+    display: none;
+    margin-top: 20px;
+    animation: muncul 1s ease;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    font-size: 25px;
+    animation: terbang 7s linear infinite;
+    opacity: 0.7;
+    z-index: 1;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes muncul {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes terbang {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="cake">🎂</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <h2 id="nama">Untuk Kamu ❤️</h2>
+
+    <p>
+        Hari ini adalah hari yang spesial,
+        karena seseorang yang istimewa sedang
+        merayakan hari kelahirannya.
+    </p>
+
+    <button onclick="bukaUcapan()">
+        Buka Ucapan 💌
+    </button>
+
+    <div id="ucapan">
+        <h2>🎉 Selamat Ulang Tahun! 🎉</h2>
+
+        <p>
+            Semoga panjang umur, sehat selalu,
+            dimudahkan segala urusannya,
+            dilancarkan rezekinya, dan semua
+            impianmu bisa terwujud.
+            <br><br>
+            Terima kasih sudah menjadi bagian
+            indah di dunia ini.
+            Jangan pernah berhenti tersenyum
+            dan menjadi pribadi yang hebat.
+            <br><br>
+            <b>Have a wonderful birthday! ❤️</b>
+        </p>
+    </div>
+
+</div>
+
+<script>
+function bukaUcapan() {
+    document.getElementById("ucapan").style.display = "block";
+    document.querySelector("button").style.display = "none";
+
+    for (let i = 0; i < 40; i++) {
+        buatHati();
+    }
+}
+
+function buatHati() {
+    const hati = document.createElement("div");
+    hati.className = "heart";
+    hati.innerHTML = ["❤️","💖","💕","✨","💗"][Math.floor(Math.random()*5)];
+
+    hati.style.left = Math.random() * 100 + "vw";
+    hati.style.animationDuration = (3 + Math.random() * 5) + "s";
+    hati.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(hati);
+
+    setTimeout(() => {
+        hati.remove();
+    }, 8000);
+}
+
+setInterval(buatHati, 500);
+</script>
+
+</body>
+</html>
